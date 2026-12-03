@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#26352d">
+<title>AK Visualizer | AI Building Colour Studio</title>
+<style>
+:root{--ink:#202923;--muted:#68736c;--paper:#f5f6f2;--card:#fff;--green:#263f32;--accent:#d6a85f;--line:#e4e8e1}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+header{background:var(--green);color:white;padding:22px 18px 26px}header .tag{font-size:11px;letter-spacing:2px;color:#d9e5dc}header h1{font-size:27px;margin:8px 0 5px}header p{margin:0;color:#e1e8e2;font-size:14px;line-height:1.45}
+main{max-width:760px;margin:auto;padding:16px}.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin:0 0 14px;box-shadow:0 4px 18px #1d2b2010}
+h2{font-size:17px;margin:0 0 8px}.sub{font-size:13px;color:var(--muted);line-height:1.45;margin:0 0 12px}
+button,.button{border:0;border-radius:12px;padding:13px 16px;background:var(--green);color:white;font-weight:650;font-size:14px;cursor:pointer;display:inline-block;text-align:center}
+button.secondary{background:#edf1eb;color:var(--green);border:1px solid var(--line)}
+input,select{font:inherit;width:100%;padding:12px;border:1px solid #d7ded6;border-radius:11px;background:white;color:var(--ink);margin:6px 0 12px}
+label{font-size:13px;font-weight:650;display:block}
+.upload{border:2px dashed #b8c5b8;border-radius:15px;padding:20px;text-align:center;background:#fafcf9}
+.upload input{border:0;padding:8px}
+#photo{display:none;width:100%;max-height:360px;object-fit:contain;background:#eef0eb;border-radius:12px;margin-top:12px}
+.row{display:flex;gap:10px;flex-wrap:wrap}.row>*{flex:1;min-width:130px}
+.palettes{display:grid;grid-template-columns:1fr;gap:12px}
+.palette{border:1px solid var(--line);border-radius:14px;padding:13px}
+.palette-head{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.palette h3{font-size:15px;margin:0}.chips{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}
+.chip{height:56px;border-radius:9px;border:1px solid #0001}
+.shade{font-size:11px;line-height:1.35;color:var(--muted);overflow-wrap:anywhere}
+.note{font-size:12px;color:#765b2e;background:#fff7e8;border:1px solid #f1dfbb;border-radius:12px;padding:11px;line-height:1.45}
+.status{font-size:13px;color:var(--muted);margin-top:8px}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:8px 20px 30px}
+@media(min-width:620px){.palettes{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<header>
+<div class="tag">AK VISUALIZER · YOUR HOME, YOUR COLOURS</div>
+<h1>AK Visualizer</h1>
+<p>AI-inspired exterior colour ideas for your home. Upload a building photo and explore curated paint combinations.</p>
+<div style="margin-top:15px"><a href="https://wa.me/919182175629?text=Hello%20AK%20Visualizer%2C%20I%20need%20help%20with%20building%20paint%20colours." style="display:inline-block;background:#d6a85f;color:#202923;text-decoration:none;padding:11px 15px;border-radius:11px;font-weight:700;font-size:13px">Chat with us on WhatsApp</a></div>
+</header>
+<main>
+<section class="card">
+<h2>1. Upload your building photo</h2><p class="sub">Choose a clear front-facing exterior photo for the best results.</p>
+<div class="upload"><div style="font-size:30px">🏠</div><strong>Choose a photo from your phone</strong><input id="file" type="file" accept="image/*"><div class="sub">JPG, PNG or WebP</div></div>
+<img id="photo" alt="Your uploaded building">
+<div id="uploadStatus" class="status">Your photo stays in this browser in this starter version.</div>
+</section>
+<section class="card">
+<h2>2. Choose paint brand</h2><p class="sub">The first release includes sample palettes for exploring the experience. Add verified brand shade catalogues before using codes for customer orders.</p>
+<label for="brand">Paint brand</label>
+<select id="brand"><option>Any brand / mixed inspiration</option><option>Asian Paints</option><option>Berger Paints</option><option>Kansai Nerolac</option><option>Dulux</option><option>Indigo Paints</option><option>Birla Opus</option></select>
+<div class="row">
+<div><label for="style">Colour style</label><select id="style"><option value="all">Surprise me</option><option value="earth">Earthy & natural</option><option value="modern">Modern & minimal</option><option value="bold">Bold & contemporary</option><option value="light">Light & elegant</option></select></div>
+<div><label for="count">Combinations</label><select id="count"><option>3</option><option>4</option><option>5</option></select></div>
+</div>
+<button id="generate" style="width:100%">✨ Generate colour combinations</button>
+<div id="results" class="palettes" style="margin-top:14px"></div>
+</section>
+<section class="card">
+<h2>3. What happens next?</h2>
+<p class="sub">Choose a palette and contact AK Visualizer on WhatsApp. The shade labels below are illustrative sample references, not verified manufacturer shade codes.</p>
+<div class="note"><strong>Important:</strong> This starter website generates colour palettes and lets customers preview their uploaded photo alongside the selected colours. It does not yet recolour individual walls. Realistic wall-by-wall AI painting requires a connected image-editing/segmentation service and a secure server API.</div>
+</section>
+</main>
+<footer>
+<strong>AK Visualizer</strong><br>Exterior colour inspiration for your home<br>
+<a href="https://wa.me/919182175629?text=Hello%20AK%20Visualizer" style="color:#263f32;font-weight:650">WhatsApp: 9182175629</a>
+</footer>
+<script>
+const palettes = [
+ {name:"Earth & Stone",style:"earth",shades:[["Warm Sand","#D6C2A1","SAMPLE-01"],["Olive Leaf","#777B55","SAMPLE-02"],["Deep Bark","#51483F","SAMPLE-03"]]},
+ {name:"Soft Contemporary",style:"modern",shades:[["Ivory Mist","#E9E3D6","SAMPLE-04"],["Greige","#A99F91","SAMPLE-05"],["Graphite","#45494A","SAMPLE-06"]]},
+ {name:"Terracotta Modern",style:"bold",shades:[["Limestone","#D8CCB8","SAMPLE-07"],["Clay Terracotta","#B96F53","SAMPLE-08"],["Espresso","#514039","SAMPLE-09"]]},
+ {name:"Fresh & Airy",style:"light",shades:[["Pearl White","#F0EEE6","SAMPLE-10"],["Sage Green","#A5AE91","SAMPLE-11"],["Misty Blue","#9EAFB6","SAMPLE-12"]]},
+ {name:"Coastal Contrast",style:"modern",shades:[["Shell Beige","#D9CBB7","SAMPLE-13"],["Ocean Slate","#607985","SAMPLE-14"],["Charcoal","#3E4548","SAMPLE-15"]]},
+ {name:"Warm Heritage",style:"earth",shades:[["Cream","#E6D8BC","SAMPLE-16"],["Dusty Peach","#C98E75","SAMPLE-17"],["Coffee Brown","#665044","SAMPLE-18"]]},
+ {name:"Urban Statement",style:"bold",shades:[["Cloud Grey","#C9CBC7","SAMPLE-19"],["Forest Green","#405B4A","SAMPLE-20"],["Burnt Copper","#A65F42","SAMPLE-21"]]},
+ {name:"Classic Elegance",style:"light",shades:[["Almond White","#E8DDC9","SAMPLE-22"],["Mushroom Taupe","#A99A86","SAMPLE-23"],["Walnut","#655247","SAMPLE-24"]]}
+];
+const file=document.getElementById('file'), photo=document.getElementById('photo');
+file.addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;if(!f.type.startsWith('image/')){alert('Please select an image.');return}photo.src=URL.createObjectURL(f);photo.style.display='block';document.getElementById('uploadStatus').textContent='Photo loaded successfully.'});
+function render(){
+ const style=document.getElementById('style').value, brand=document.getElementById('brand').value, count=Number(document.getElementById('count').value);
+ let list=palettes.filter(p=>style==='all'||p.style===style);
+ for(let i=list.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[list[i],list[j]]=[list[j],list[i]]}
+ list=list.slice(0,count);
+ const root=document.getElementById('results');root.innerHTML='';
+ list.forEach((p,i)=>{
+  const el=document.createElement('article');el.className='palette';
+  const title=document.createElement('div');title.className='palette-head';
+  const h=document.createElement('h3');h.textContent=(i+1)+'. '+p.name;title.appendChild(h);
+  const b=document.createElement('span');b.className='shade';b.textContent=brand;title.appendChild(b);el.appendChild(title);
+  const chips=document.createElement('div');chips.className='chips';
+  p.shades.forEach(s=>{const wrap=document.createElement('div');const sw=document.createElement('div');sw.className='chip';sw.style.background=s[1];const nm=document.createElement('div');nm.className='shade';nm.textContent=s[0];const cd=document.createElement('div');cd.className='shade';cd.textContent=s[2];wrap.append(sw,nm,cd);chips.appendChild(wrap)});
+  el.appendChild(chips);
+  const use=document.createElement('button');use.className='secondary';use.style.width='100%';use.textContent='Select this combination';use.addEventListener('click',()=>{
+  document.querySelectorAll('.palette').forEach(x=>x.style.outline='none');
+  el.style.outline='2px solid #59745f';el.style.outlineOffset='2px';
+  use.textContent='✓ Combination selected';
+  const details=p.name+' — '+p.shades.map(s=>s[0]+' ('+s[2]+')').join(', ');
+  let share=el.querySelector('.share-choice');
+  if(!share){share=document.createElement('a');share.className='share-choice';share.style.cssText='display:block;text-align:center;margin-top:9px;padding:11px;border-radius:10px;background:#e9f3eb;color:#1d6334;text-decoration:none;font-weight:650;font-size:13px';el.appendChild(share);}
+  share.href='https://wa.me/919182175629?text='+encodeURIComponent('Hello AK Visualizer, I like this colour combination: '+details+'. Please help me choose the actual paint shades.');
+  share.target='_blank';share.rel='noopener';share.textContent='Enquire about this combination on WhatsApp';
+});
+  el.appendChild(use);root.appendChild(el);
+ });
+}
+document.getElementById('generate').addEventListener('click',render);
+render();
+</script>
+</body></html>
